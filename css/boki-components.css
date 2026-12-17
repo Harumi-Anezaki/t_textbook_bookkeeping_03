@@ -1,0 +1,470 @@
+/* テキスト・要点ボックス */
+.boki-p {
+  margin: 0 0 10px;
+}
+
+.boki-ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+
+.boki-ul li {
+  margin-bottom: 4px;
+}
+
+.point-box {
+  background: #fefce8;
+  border-left: 4px solid #eab308;
+  border-radius: 6px;
+  padding: 9px 12px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.point-box strong {
+  color: #854d0e;
+}
+
+.revision-note {
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  border-left: 4px solid #ea580c;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 8px 0;
+  font-size: 12px;
+  color: #9a3412;
+}
+
+.formula-box {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* 5要素バッジ */
+.el-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #ffffff;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.el-asset { background: var(--el-asset); }
+.el-liability { background: var(--el-liability); }
+.el-equity { background: var(--el-equity); }
+.el-revenue { background: var(--el-revenue); }
+.el-expense { background: var(--el-expense); }
+
+/* 1. 仕訳ブロック */
+.journal-wrap {
+  margin: 10px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.journal-caption {
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.journal-col {
+  padding: 8px 10px;
+}
+
+.journal-col-debit {
+  background: var(--debit-bg);
+  border-right: 2px solid #94a3b8;
+}
+
+.journal-col-credit {
+  background: var(--credit-bg);
+}
+
+.journal-col-head {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-sub);
+  margin-bottom: 4px;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 2px;
+}
+
+.journal-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  padding: 2px 0;
+}
+
+.journal-amt {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.journal-note {
+  padding: 6px 10px;
+  font-size: 12px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  color: var(--text-sub);
+}
+
+/* 2. T勘定 */
+.t-accounts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.t-account {
+  flex: 1 1 200px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.t-account-title {
+  text-align: center;
+  font-weight: 800;
+  font-size: 13px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #0f172a;
+}
+
+.t-account-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 64px;
+}
+
+.t-side {
+  padding: 5px 6px;
+  font-size: 12px;
+}
+
+.t-side-left {
+  border-right: 2px solid #0f172a;
+}
+
+.t-entry {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 1px 0;
+}
+
+.t-entry.is-highlight {
+  background: #fef9c3;
+  font-weight: 700;
+  border-radius: 3px;
+  padding: 1px 3px;
+}
+
+.t-total {
+  margin-top: 4px;
+  padding-top: 3px;
+  border-top: 1px solid #334155;
+  border-bottom: 3px double #0f172a;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  text-align: right;
+  font-size: 12px;
+}
+
+/* 3. 精算表・連結精算表・財務諸表テーブル共通 */
+.boki-table-wrap {
+  margin: 10px 0;
+  overflow-x: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.boki-table-title {
+  background: #334155;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.boki-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  background: #ffffff;
+}
+
+.boki-table th, .boki-table td {
+  border: 1px solid #cbd5e1;
+  padding: 4px 7px;
+  white-space: nowrap;
+}
+
+.boki-table th {
+  background: #f1f5f9;
+  font-weight: 800;
+  text-align: center;
+}
+
+.boki-table td.num {
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.boki-table tr.row-accent {
+  background: #fef9c3;
+  font-weight: 800;
+}
+
+.boki-table tr.row-total td {
+  background: #f8fafc;
+  font-weight: 800;
+  border-top: 2px solid #334155;
+  border-bottom: 3px double #0f172a;
+}
+
+.col-adj { background: #fffbeb; }
+.col-pl { background: #f0fdf4; }
+.col-bs { background: #eff6ff; }
+.col-consol { background: #f5f3ff; font-weight: 700; }
+
+/* 4. 工業簿記ボックス図 */
+.cost-box-wrap {
+  margin: 10px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px;
+  background: #ffffff;
+}
+
+.cost-box-title {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cost-box-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 2px solid #0f172a;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cost-box-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.cost-box-col-left {
+  border-right: 2px solid #0f172a;
+}
+
+.cost-box-cell {
+  padding: 8px 10px;
+  border-bottom: 1px solid #94a3b8;
+  font-size: 12px;
+}
+
+.cost-box-cell:last-child {
+  border-bottom: none;
+}
+
+.cost-box-cell.cell-begin { background: #eff6ff; }
+.cost-box-cell.cell-input { background: #ffffff; }
+.cost-box-cell.cell-complete { background: #f0fdf4; }
+.cost-box-cell.cell-loss { background: #fef2f2; }
+.cost-box-cell.cell-end { background: #fefce8; }
+
+.cost-box-label {
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.cost-box-vals {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #1e293b;
+}
+
+.progress-mini {
+  height: 5px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.progress-mini-bar {
+  height: 100%;
+  background: #ea580c;
+}
+
+/* 5. SVG図表（シュラッター図・差異分析図・CVPグラフ） */
+.svg-diagram-wrap {
+  margin: 10px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 8px;
+}
+
+.svg-diagram-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.svg-diagram-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.svg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 11px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+/* 6. インライン確認問題 */
+.quiz-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 6px;
+}
+
+.quiz-q {
+  font-weight: 700;
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quiz-opt-btn {
+  text-align: left;
+  padding: 8px 10px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.quiz-opt-btn:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.quiz-opt-btn.is-correct {
+  border-color: #10b981;
+  background: #ecfdf5;
+  color: #065f46;
+  font-weight: 700;
+}
+
+.quiz-opt-btn.is-wrong {
+  border-color: #ef4444;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.quiz-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.quiz-num-input {
+  flex: 1;
+  padding: 7px 10px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.quiz-check-btn {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.quiz-feedback {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.quiz-feedback.ok {
+  background: #ecfdf5;
+  border: 1px solid #10b981;
+  color: #065f46;
+}
+
+.quiz-feedback.ng {
+  background: #fef2f2;
+  border: 1px solid #ef4444;
+  color: #991b1b;
+}

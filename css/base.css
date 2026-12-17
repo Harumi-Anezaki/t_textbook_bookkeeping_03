@@ -1,0 +1,61 @@
+:root {
+  --bg-canvas: #f4f6f9;
+  --grid-minor: rgba(148, 163, 184, 0.16);
+  --grid-major: rgba(100, 116, 139, 0.24);
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text-main: #0f172a;
+  --text-sub: #475569;
+  --text-muted: #64748b;
+
+  /* ゾーンカラー */
+  --zone-boki3: #2563eb;
+  --zone-boki3-bg: rgba(37, 99, 235, 0.06);
+  --zone-comm2: #059669;
+  --zone-comm2-bg: rgba(5, 150, 105, 0.06);
+  --zone-consol: #7c3aed;
+  --zone-consol-bg: rgba(124, 58, 237, 0.07);
+  --zone-ind2: #ea580c;
+  --zone-ind2-bg: rgba(234, 88, 12, 0.06);
+
+  /* 簿記5要素カラー */
+  --el-asset: #2563eb;      /* 資産: 青 */
+  --el-liability: #dc2626;  /* 負債: 赤 */
+  --el-equity: #7c3aed;     /* 純資産: 紫 */
+  --el-revenue: #059669;    /* 収益: 緑 */
+  --el-expense: #d97706;    /* 費用: 橙 */
+
+  --debit-bg: #eff6ff;
+  --debit-border: #3b82f6;
+  --credit-bg: #fef2f2;
+  --credit-border: #ef4444;
+
+  --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-hud: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --radius-card: 14px;
+  --font-sans: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", "Menlo", monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background: var(--bg-canvas);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+  font-family: inherit;
+}

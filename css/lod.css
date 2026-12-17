@@ -1,0 +1,74 @@
+/* LOD 0: 超遠景（世界地図） - カード本体はDOM非マウント。島プレートを大きく見せる */
+body[data-lod="0"] .island-header {
+  height: 100%;
+  border-radius: 28px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+}
+
+body[data-lod="0"] .island-header-left {
+  flex-direction: column;
+  gap: 18px;
+}
+
+body[data-lod="0"] .island-num {
+  font-size: 46px;
+  padding: 8px 26px;
+}
+
+body[data-lod="0"] .island-title {
+  font-size: 62px;
+  line-height: 1.2;
+}
+
+body[data-lod="0"] .island-subtitle {
+  font-size: 34px;
+}
+
+body[data-lod="0"] .island-progress-badge {
+  font-size: 34px;
+  padding: 12px 26px;
+  margin-top: 12px;
+}
+
+body[data-lod="0"] .edge-label {
+  display: none;
+}
+
+/* LOD 1: 遠景（島俯瞰） - カードの見出しと要約のみ表示し、重い詳細DOMは非表示 */
+body[data-lod="1"] .boki-card .card-body {
+  display: none;
+}
+
+body[data-lod="1"] .boki-card .card-summary-lod1 {
+  display: block;
+}
+
+body[data-lod="1"] .boki-card .card-title {
+  font-size: 22px;
+}
+
+body[data-lod="1"] .boki-card .card-type-tag {
+  font-size: 13px;
+}
+
+/* LOD 2: 中景（標準学習） - 解説・仕訳・図表をフル表示 */
+body[data-lod="2"] .boki-card .card-body {
+  display: block;
+}
+
+body[data-lod="2"] .lod3-only {
+  opacity: 0.92;
+}
+
+/* LOD 3: 近景（精読・演習） - 全機能フルアクティブ */
+body[data-lod="3"] .boki-card {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+body[data-lod="3"] .lod3-only {
+  opacity: 1;
+}

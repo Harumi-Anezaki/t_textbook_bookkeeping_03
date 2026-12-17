@@ -1,0 +1,22 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE directories
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local temporary / backup files
+*.tmp
+*.bak
+*.log
+boki2_progress*.json
+
+# Optional local tooling
+node_modules/
+.env
+.env.*

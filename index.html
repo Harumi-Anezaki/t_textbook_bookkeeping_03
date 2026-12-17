@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>簿記2級 完全2次元マップ教材（ゼロから3級→2級合格）</title>
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/canvas.css" />
+  <link rel="stylesheet" href="./css/lod.css" />
+  <link rel="stylesheet" href="./css/boki-components.css" />
+</head>
+<body data-lod="1">
+  <!-- 無限2次元キャンバス -->
+  <div id="viewport" class="viewport" aria-label="簿記2級 2次元学習キャンバス">
+    <div id="world" class="world">
+      <!-- 背景方眼＆ゾーンラベル -->
+      <div id="zones-layer" class="zones-layer"></div>
+      <!-- 論点間SVG矢印レイヤー -->
+      <svg id="edges-layer" class="edges-layer" width="16800" height="11400" viewBox="0 0 16800 11400"></svg>
+      <!-- 22の島フレームレイヤー -->
+      <div id="islands-layer" class="islands-layer"></div>
+      <!-- 仮想化カードレイヤー（ビューポート内のみDOMマウント） -->
+      <div id="cards-layer" class="cards-layer"></div>
+    </div>
+  </div>
+
+  <!-- 上部中央：推奨学習ルートバー（最小HUD・サイドバー禁止） -->
+  <header class="hud-top" aria-label="推奨学習ルート">
+    <div class="hud-brand">
+      <span class="brand-badge">2D簿記</span>
+      <span class="brand-title">ゼロから日商簿記2級</span>
+    </div>
+    <div class="route-controls">
+      <button id="btn-prev-island" class="hud-btn" title="前の単元へ (←)">◀ 前</button>
+      <select id="island-jump-select" class="hud-select" aria-label="単元ジャンプ"></select>
+      <button id="btn-next-island" class="hud-btn hud-btn-primary" title="次の単元へ (→)">次 ▶</button>
+    </div>
+    <div class="progress-pill" title="全体の学習進捗">
+      <span id="global-progress-text">習得 0/0</span>
+      <div class="progress-bar-bg"><div id="global-progress-fill" class="progress-bar-fill"></div></div>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-overview" class="hud-btn" title="全体マップを見る (0)">全体図</button>
+      <button id="btn-export-progress" class="hud-btn" title="進捗をJSON保存">保存</button>
+      <label class="hud-btn hud-file-label" title="進捗JSONを読込">読込<input id="input-import-progress" type="file" accept=".json" hidden /></label>
+    </div>
+  </header>
+
+  <!-- 左下：ズーム＆検索ジャンプバー -->
+  <div class="hud-bottom-left" aria-label="ズームと検索">
+    <div class="search-box">
+      <input id="search-input" type="text" placeholder="論点検索（例: シュラッター, のれん, しーくり）" autocomplete="off" />
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <div class="zoom-controls">
+      <button id="btn-zoom-out" class="hud-btn" title="縮小 (-)">－</button>
+      <span id="zoom-readout" class="zoom-readout">35%</span>
+      <button id="btn-zoom-in" class="hud-btn" title="拡大 (+)">＋</button>
+      <span id="lod-badge" class="lod-badge">LOD1 俯瞰</span>
+    </div>
+    <div class="hud-hint">ドラッグ: 移動 / ホイール: ズーム / ダブルクリック: 注目 / 矢印非表示切替: <button id="btn-toggle-edges" class="link-btn">関連矢印 ON</button></div>
+  </div>
+
+  <!-- 右下：全体俯瞰ミニマップ -->
+  <div class="hud-minimap" id="minimap-container" aria-label="ミニマップ">
+    <div class="minimap-header">
+      <span>全体マップ (クリックで移動)</span>
+      <span id="perf-readout" class="perf-readout">DOM: 0</span>
+    </div>
+    <svg id="minimap-svg" width="240" height="163" viewBox="0 0 16800 11400"></svg>
+  </div>
+
+  <!-- スクリプト読込（file://完全対応・依存ゼロ） -->
+  <script defer src="./js/engine/storage.js"></script>
+  <script defer src="./js/engine/spatial-index.js"></script>
+  <script defer src="./js/engine/camera.js"></script>
+  <script defer src="./js/components/journal.js"></script>
+  <script defer src="./js/components/t-account.js"></script>
+  <script defer src="./js/components/worksheet.js"></script>
+  <script defer src="./js/components/consolidation.js"></script>
+  <script defer src="./js/components/statements.js"></script>
+  <script defer src="./js/components/cost-box.js"></script>
+  <script defer src="./js/components/schlatter.js"></script>
+  <script defer src="./js/components/variance-box.js"></script>
+  <script defer src="./js/components/cvp-chart.js"></script>
+  <script defer src="./js/components/quiz-inline.js"></script>
+  <script defer src="./js/data/islands.js"></script>
+  <script defer src="./js/data/zone1-boki3-basic.js"></script>
+  <script defer src="./js/data/zone2-boki3-closing.js"></script>
+  <script defer src="./js/data/zone3-comm2-part1.js"></script>
+  <script defer src="./js/data/zone4-comm2-part2.js"></script>
+  <script defer src="./js/data/zone5-comm2-consol.js"></script>
+  <script defer src="./js/data/zone6-ind2-part1.js"></script>
+  <script defer src="./js/data/zone7-ind2-part2.js"></script>
+  <script defer src="./js/data/edges.js"></script>
+  <script defer src="./js/engine/renderer.js"></script>
+  <script defer src="./js/engine/minimap.js"></script>
+  <script defer src="./js/engine/route-nav.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
